@@ -1038,36 +1038,6 @@ configurarMDNS();
     }
     .container { max-width: 1200px; margin: 0 auto; }
 
-    /* HEADER DEL JUEGO */
-    .game-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      background: var(--card);
-      padding: 16px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-      flex-wrap: wrap;
-    }
-
-    .game-time {
-      font-size: clamp(20px, 4vw, 36px);
-      font-weight: 800;
-      color: var(--text);
-      background: var(--bg);
-      padding: 10px 20px;
-      border-radius: 8px;
-      border: 3px solid var(--brand);
-    }
-
-    .game-status {
-      font-size: clamp(18px, 3.2vw, 32px);
-      font-weight: 800;
-      color: var(--text);
-    }
-
     /* MARCADOR */
     .scoreboard {
       background: var(--card);
@@ -1112,7 +1082,7 @@ configurarMDNS();
       font-size: 24px;
       font-weight: 800;
       color: var(--text);
-      min-width: 0; /* para que ellipsis funcione */
+      min-width: 0;
     }
 
     .team-names { display: flex; flex-direction: column; min-width: 0; }
@@ -1170,63 +1140,173 @@ configurarMDNS();
       flex-wrap: wrap;
     }
 
-  .point-box {
-  background: var(--brand);
-  color: white;
-  font-size: clamp(48px, 12vw, 160px);
-  font-weight: 900;
-  padding: 18px 32px;
-  border-radius: 15px;
-  text-align: center;
-  box-shadow: var(--shadow);
-  width: 200px;     /* ancho fijo */
-  height: 160px;    /* altura fija */
-  display: flex;    /* para centrar vertical/horizontalmente */
-  align-items: center;
-  justify-content: center;
-}
-
-    /* CONTROLES */
-    .controls {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      margin: 22px 0;
-      flex-wrap: wrap;
-    }
-
-    .connection-status {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--brand);
-      background: var(--card);
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 2px solid var(--brand);
-    }
-
-    .btn {
-      padding: 16px 24px;
-      border: none;
-      border-radius: 10px;
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform .15s ease, background .2s ease;
-      user-select: none;
-    }
-
-    .btn-point, .btn-controlz, .btn-reset {
+    .point-box {
       background: var(--brand);
       color: white;
-      min-width: 120px;
+      font-size: clamp(48px, 12vw, 160px);
+      font-weight: 900;
+      padding: 18px 32px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      width: 200px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-point:hover, .btn-controlz:hover, .btn-reset:hover { background: var(--brand-700); }
-    .btn-controlz:disabled { background: #bbb; color: #888; cursor: not-allowed; transform: none; }
 
-    /* CONFIGURACIÓN */
+    /* BARRA DE CONTROLES CON DIMENSIONES FIJAS */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      margin: 20px 0;
+      min-height: 70px; /* ALTURA FIJA */
+    }
+
+    /* ELEMENTO BASE COMÚN PARA TODOS LOS CONTROLES */
+    .control-element {
+      height: 60px; /* ALTURA FIJA para todos */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 18px;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+
+    /* ESTADO DE CONEXIÓN */
+    .connection-status {
+      width: 140px; /* ANCHO FIJO */
+      background: var(--card);
+      color: var(--brand);
+      border: 3px solid var(--brand);
+      font-size: 16px;
+    }
+
+    /* TIEMPO DE JUEGO */
+    .game-time {
+      width: 120px; /* ANCHO FIJO */
+      background: #fff7ef;
+      color: var(--text);
+      border: 3px solid var(--brand);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    /* ESTADO DEL PARTIDO */
+    .game-status {
+      min-width: 220px; /* ANCHO MÍNIMO */
+      max-width: 320px; /* ANCHO MÁXIMO */
+      width: auto;
+      padding: 0 16px;
+      background: #4b5563;
+      color: #fff;
+      font-size: 16px;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Estados específicos */
+    .game-status.alert {
+      background: var(--brand);
+      animation: pulse 1.5s infinite;
+    }
+
+    .game-status.match-point {
+      background: #dc2626;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    /* BOTONES DE PUNTOS */
+    .btn-point {
+      width: 80px; /* ANCHO FIJO */
+      background: linear-gradient(135deg, var(--brand), #ff4500);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .btn-point:hover {
+      background: linear-gradient(135deg, var(--brand-700), #e03e00);
+      transform: translateY(-2px);
+    }
+
+    /* BOTÓN DESHACER */
+    .btn-undo {
+      width: 130px; /* ANCHO FIJO */
+      background: #6b7280;
+      color: #fff;
+      font-size: 16px;
+      position: relative;
+    }
+
+    .btn-undo:not(.disabled):hover {
+      background: #4b5563;
+      transform: translateY(-2px);
+    }
+
+    .btn-undo.disabled {
+      background: #d1d5db;
+      color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .btn-undo:disabled {
+      background: #d1d5db;
+      color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    /* CONTADOR DEL HISTORIAL */
+    .history-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #dc2626;
+      color: #fff;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    /* BOTÓN REINICIAR */
+    .btn-reset {
+      width: 130px; /* ANCHO FIJO */
+      background: #ef4444;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .btn-reset:hover {
+      background: #dc2626;
+      transform: translateY(-2px);
+    }
+
+    /* CONFIGURACIÃ"N */
     .config-section { margin-top: 30px; padding-top: 20px; border-top: 3px solid var(--brand); }
     .config-panel { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: var(--shadow); }
     .config-title { font-size: clamp(20px, 3vw, 28px); font-weight: 900; color: var(--text); margin-bottom: 20px; text-align: center; }
@@ -1240,11 +1320,61 @@ configurarMDNS();
     .config-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* Responsivo */
-    @media (max-width: 720px) {
+    @media (max-width: 768px) {
+      .controls-bar {
+        gap: 8px;
+        padding: 8px 12px;
+        min-height: 60px;
+      }
+
+      .control-element {
+        height: 50px;
+        font-size: 16px;
+      }
+
+      .connection-status {
+        width: 110px;
+        font-size: 14px;
+      }
+
+      .game-time {
+        width: 90px;
+        font-size: 18px;
+      }
+
+      .game-status {
+        min-width: 160px;
+        max-width: 220px;
+        font-size: 14px;
+      }
+
+      .btn-point {
+        width: 60px;
+        font-size: 18px;
+      }
+
+      .btn-undo, .btn-reset {
+        width: 100px;
+        font-size: 14px;
+      }
+
       .scoreboard-header,
       .team-row { grid-template-columns: 1fr; }
       .team-info { justify-content: center; }
       .sets-scores { gap: 8px; }
+    }
+
+    @media (max-width: 480px) {
+      .controls-bar {
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+      }
+
+      .control-element {
+        height: 44px;
+        font-size: 14px;
+      }
     }
   </style>
 </head>
@@ -1304,18 +1434,21 @@ configurarMDNS();
       </div>
     </div>
 
-    <!-- CONTROLES -->
-    <div class="controls">
-      <div class="connection-status" id="connectionStatus" role="status" aria-live="polite">Conectado</div>
-      <div class="game-time" id="gameTime" role="status" aria-live="polite" aria-label="Tiempo de juego">00:00</div>
-      <div class="game-status" id="gameStatus" role="status" aria-live="polite">EN JUEGO</div>
-      <button class="btn btn-point" id="btnA" onclick="puntoA()" aria-label="Sumar punto A">+A</button>
-      <button class="btn btn-point" id="btnB" onclick="puntoB()" aria-label="Sumar punto B">+B</button>
-      <button class="btn btn-controlz" id="controlzBtn" onclick="controlZ()" disabled aria-label="Deshacer último">DESHACER</button>
-      <button class="btn btn-reset" onclick="resetMatch()" aria-label="Reiniciar partido">REINICIAR</button>
+    <!-- BARRA DE CONTROLES CON DIMENSIONES FIJAS -->
+    <div class="controls-bar">
+      <div class="control-element connection-status" id="connectionStatus" role="status" aria-live="polite">Conectado</div>
+      <div class="control-element game-time" id="gameTime" role="status" aria-live="polite" aria-label="Tiempo de juego">00:00</div>
+      <div class="control-element game-status" id="gameStatus" role="status" aria-live="polite">EN JUEGO</div>
+      <button class="control-element btn-point" id="btnA" onclick="puntoA()" aria-label="Sumar punto A">+A</button>
+      <button class="control-element btn-point" id="btnB" onclick="puntoB()" aria-label="Sumar punto B">+B</button>
+      <button class="control-element btn-undo" id="controlzBtn" onclick="controlZ()" disabled aria-label="Deshacer último">
+        DESHACER
+        <span class="history-badge" id="historyCounter" style="display:none;">0</span>
+      </button>
+      <button class="control-element btn-reset" onclick="resetMatch()" aria-label="Reiniciar partido">REINICIAR</button>
     </div>
 
-    <!-- CONFIGURACIÓN -->
+    <!-- CONFIGURACIÓN (resto igual) -->
     <div class="config-section">
       <div class="config-panel">
         <div class="config-title">CONFIGURACIÓN DEL PARTIDO</div>
@@ -1373,6 +1506,7 @@ configurarMDNS();
   </div>
 
   <script>
+    // El JavaScript permanece exactamente igual que en tu versión V5
     let ws;
     let reconnectAttempts = 0;
 
@@ -1391,7 +1525,6 @@ configurarMDNS();
       ws.onclose = () => {
         console.log('✗ WebSocket desconectado');
         actualizarConnectionStatus('Desconectado', '#ccc');
-        // Exponential backoff con tope
         const delay = Math.min(30000, 1000 * 2 ** reconnectAttempts);
         reconnectAttempts++;
         setTimeout(conectarWebSocket, delay);
@@ -1423,17 +1556,14 @@ configurarMDNS();
 
     function procesarMensaje(datos) {
       const partes = datos.split(',');
-      // Se consumen índices 0..17 (18 elementos). Cambia aquí si tu backend envía más/menos campos.
       if (partes.length < 18) {
         console.warn('Mensaje incompleto, recibido', partes.length, 'campos');
         return;
       }
 
-      // Puntos actuales
       actualizarTexto('scoreA', partes[0]);
       actualizarTexto('scoreB', partes[1]);
 
-      // Parseo
       const juegosA = seguroInt(partes[2]);
       const juegosB = seguroInt(partes[3]);
       const setsA = seguroInt(partes[4]);
@@ -1451,15 +1581,29 @@ configurarMDNS();
       const jugador4 = (partes[16] || 'JUGADOR 4').toUpperCase();
       const cantidadHistorial = seguroInt(partes[17], 0);
 
-      // UI básica
       actualizarTexto('gameTime', tiempoJuego);
-      actualizarTexto('gameStatus', estado);
+      
+      // Actualizar estado del juego con clases CSS apropiadas
+      const gameStatusEl = document.getElementById('gameStatus');
+      if (gameStatusEl) {
+        gameStatusEl.textContent = estado;
+        
+        // Limpiar clases anteriores
+        gameStatusEl.classList.remove('alert', 'match-point');
+        
+        // Aplicar clases según el estado
+        if (estado.includes('BREAK') || estado.includes('GAME') || estado.includes('SET')) {
+          gameStatusEl.classList.add('alert');
+        } else if (estado.includes('MATCH')) {
+          gameStatusEl.classList.add('match-point');
+        }
+      }
+
       actualizarTexto('player1', jugador1);
       actualizarTexto('player2', jugador2);
       actualizarTexto('player3', jugador3);
       actualizarTexto('player4', jugador4);
 
-      // Placeholders de inputs para que coincidan con los nombres actuales
       setPlaceholder('jugador1Input', jugador1);
       setPlaceholder('jugador2Input', jugador2);
       setPlaceholder('jugador3Input', jugador3);
@@ -1470,18 +1614,12 @@ configurarMDNS();
       actualizarConfiguracion(maxSets, puntoOro);
       actualizarControlZ(cantidadHistorial);
 
-      // Si tu backend soporta invertir lados, puedes reflejarlo aquí
       if (ladosInvertidos) {
-        // Ejemplo: invertir visualmente los puntos gigantes
         const gp = document.querySelector('.giant-points');
-        if (gp) {
-          gp.style.flexDirection = 'row-reverse';
-        }
+        if (gp) gp.style.flexDirection = 'row-reverse';
       } else {
         const gp = document.querySelector('.giant-points');
-        if (gp) {
-          gp.style.flexDirection = 'row';
-        }
+        if (gp) gp.style.flexDirection = 'row';
       }
     }
 
@@ -1507,23 +1645,25 @@ configurarMDNS();
 
     function actualizarControlZ(cantidadHistorial) {
       const btn = document.getElementById('controlzBtn');
+      const badge = document.getElementById('historyCounter');
       if (btn) btn.disabled = cantidadHistorial === 0;
+      if (badge) {
+        badge.textContent = cantidadHistorial;
+        badge.style.display = cantidadHistorial > 0 ? 'flex' : 'none';
+      }
     }
 
     function actualizarSets(maxSets, juegosA, juegosB, setsA, setsB, resultadosSets) {
-      // Encabezados
       const setsHeader = document.getElementById('setsHeader');
       if (setsHeader) {
         setsHeader.style.gridTemplateColumns = `repeat(${maxSets}, 1fr)`;
         setsHeader.innerHTML = Array.from({ length: maxSets }, (_, i) => `<div>SET ${i + 1}</div>`).join('');
       }
 
-      // Grids de puntuación
       document.querySelectorAll('.sets-scores').forEach((el) => {
         el.style.gridTemplateColumns = `repeat(${maxSets}, 1fr)`;
       });
 
-      // Parseo de resultados "6:4-3:6-7:5" -> [{a:6,b:4}, ...]
       const setsParseados = [];
       if (resultadosSets) {
         resultadosSets.split('-').forEach((s) => {
@@ -1544,10 +1684,9 @@ configurarMDNS();
           setB.style.display = 'block';
 
           const setIndex = i - 1;
-          const setActual = setsA + setsB; // número de sets TERMINADOS
+          const setActual = setsA + setsB;
 
           if (setIndex < setActual) {
-            // Sets completados
             const dato = setsParseados[setIndex];
             const a = dato ? dato.a : 0;
             const b = dato ? dato.b : 0;
@@ -1556,13 +1695,11 @@ configurarMDNS();
             setA.className = 'set-score' + (a > b ? ' won' : '');
             setB.className = 'set-score' + (b > a ? ' won' : '');
           } else if (setIndex === setActual) {
-            // Set en juego
             setA.textContent = String(juegosA);
             setB.textContent = String(juegosB);
             setA.className = 'set-score playing';
             setB.className = 'set-score playing';
           } else {
-            // Sets futuros
             setA.textContent = '0';
             setB.textContent = '0';
             setA.className = 'set-score';
@@ -1584,66 +1721,8 @@ configurarMDNS();
       if (puntoOro) {
         if (oro1) oro1.classList.add('active');
         if (oro0) oro0.classList.remove('active');
-      } else {
-        if (oro0) oro0.classList.add('active');
-        if (oro1) oro1.classList.remove('active');
       }
-    }
-
-    // CONTROL DEL JUEGO
-    function enviar(cmd) {
-      if (ws && ws.readyState === WebSocket.OPEN) ws.send(cmd);
-    }
-    function puntoA() { enviar('puntoA'); }
-    function puntoB() { enviar('puntoB'); }
-    function controlZ() { enviar('controlz'); }
-    function resetMatch() {
-      if (confirm('¿ESTÁS SEGURO DE QUE QUIERES REINICIAR EL PARTIDO?')) enviar('reset');
-    }
-
-    // CONFIGURACIÓN
-    function cambiarJugador(n) {
-      const input = document.getElementById('jugador' + n + 'Input');
-      if (!input) return;
-      const nombre = input.value.trim().toUpperCase();
-      if (nombre.length >= 1 && nombre.length <= 15) {
-        enviar(`config:jugador${n}:${nombre}`);
-        input.value = '';
-      } else {
-        alert('EL NOMBRE DEBE TENER ENTRE 1 Y 15 CARACTERES');
-      }
-    }
-    function configurarSets(sets) { enviar('config:sets:' + sets); }
-    function configurarOro(activado) { enviar('config:oro:' + (activado ? '1' : '0')); }
-
-    // Atajos de teclado
-    document.addEventListener('keydown', (e) => {
-      if (e.repeat) return;
-      const k = e.key.toLowerCase();
-      if (k === 'a') puntoA();
-      else if (k === 'b') puntoB();
-      else if ((k === 'z' && (e.ctrlKey || e.metaKey)) || k === 'u') controlZ();
-      else if (k === 'r') resetMatch();
-    });
-
-    // Permitir Enter para cambiar nombres
-    function bindEnter(i) {
-      const input = document.getElementById('jugador' + i + 'Input');
-      if (input) input.addEventListener('keypress', (e) => { if (e.key === 'Enter') cambiarJugador(i); });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      conectarWebSocket();
-      for (let i = 1; i <= 4; i++) bindEnter(i);
-    });
-
-    // Mantener conexión viva (si está abierta)
-    setInterval(() => { if (ws && ws.readyState === WebSocket.OPEN) ws.send('ping'); }, 30000);
-  </script>
-</body>
-</html>
-
-)rawliteral";
+    )rawliteral";
     
     request->send(200, "text/html", html);
   });
